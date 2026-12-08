@@ -1,13 +1,32 @@
-# ChronoLoop Platformer game
+# ChronoLoop
 
-ChronoLoop is an innovative 2D platformer game that challenges players to think outside the box with its unique time-manipulation mechanic. The game introduces a groundbreaking feature: the ability to record a player's movements and actions and then replay them strategically to solve puzzles, overcome obstacles, and complete levels. This mechanic creates a blend of strategic planning and skill-based gameplay, offering players a refreshing and engaging experience.
+A 2D puzzle platformer by Nguyễn Phúc Thành and Vũ Minh Trung. Record a sequence
+of movement and jumps, then replay it to solve the level.
 
-Core Gameplay Mechanics
-At its core, ChronoLoop revolves around two fundamental concepts: recording and playback. Players can:
+## Open and play
 
-Record their movements and actions in real time, such as running, jumping, or any combination of these.
-Replay their recordings during crucial moments to create an echo of their past actions, effectively working alongside their "past self" to complete challenges.
-This mechanic transforms traditional platformer gameplay into a strategic puzzle-solving experience. Players must think creatively, plan their moves carefully, and utilize both their current and recorded actions to progress.
-Let's playyy!!
+1. Install the Editor version pinned in
+   [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt): Unity **2022.3.45f1**.
+2. Add this repository's root folder as a project in Unity Hub and let the
+   locked packages and assets import. Open `Assets/Scenes/MainMenu.unity`.
+3. Enter Play Mode and start the tutorial. Use the on-screen Record, Stop and
+   Playback buttons. Record left/right movement and an Up Arrow jump, stop,
+   then play the sequence back. Check that the sequence finishes and recording
+   becomes available again. Try retrying a level and returning to the menu.
+4. To build a player, install its build-support module in Unity Hub, then use
+   **File → Build Settings**. The project opens at MainMenu and includes the
+   Tutorial, three levels, Lose and WIn scenes.
 
-🧠💀 Built with love, bugs, and way too much Red Bull by me and Trung Nigga a.k.a Vu Minh Trung — shoutout to the real MVPs who kept the physics engine from exploding. 💥👾
+## Verify the checkout
+
+```sh
+python3 tools/check_unity_project.py
+```
+
+The check validates the editor pin, build scene paths/GUIDs, startup scene
+ordering and direct package lock entries. It runs in GitHub Actions without
+Unity. Play Mode, Editor import and platform builds require the Editor and are
+not verified by this workflow.
+
+Artwork and third-party packages are kept with their original notices. This
+repository does not assert a new license over the imported assets.
