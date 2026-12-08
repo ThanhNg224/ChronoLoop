@@ -11,3 +11,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python3 tools/check_unity_project.py
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project tools/replay-tests/ReplayTests.csproj

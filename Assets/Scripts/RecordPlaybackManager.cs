@@ -15,7 +15,6 @@ public class RecordPlaybackManager : MonoBehaviour
     private bool isRecording = false;
     private bool isPlaying = false;
     private float startTime; // Start time of the first action
-    private float lastActionTime = 0f; // Time of the last recorded action
     private int currentActionIndex = 0;
     private string lastRecordedAction = "";
     private float actionCooldown = 0.2f; // Minimum interval between repeated actions
@@ -26,12 +25,13 @@ public class RecordPlaybackManager : MonoBehaviour
 
     public void StartRecording()
     {
-        if (isPlaying) return;
+        if (isPlaying || isRecording) return;
 
         isRecording = true;
         recordedActions.Clear();
-        startTime = 0f; // Reset startTime
-        lastActionTime = 0f; // Reset lastActionTime
+        startTime = 0f;
+        lastRecordedAction = "";
+        lastActionRecordedTime = 0f;
 
         player.SetControl(false); // Disable movement during recording
         buttonManager.OnRecordingPress(); // Update button states
@@ -55,7 +55,7 @@ public class RecordPlaybackManager : MonoBehaviour
 
     public void StartPlayback()
     {
-        if (isRecording || recordedActions.Count == 0) return;
+        if (isRecording || isPlaying || recordedActions.Count == 0) return;
 
         isPlaying = true;
         currentActionIndex = 0;
@@ -148,7 +148,7 @@ public class RecordPlaybackManager : MonoBehaviour
         float currentTime = Time.time;
 
         // Set the startTime to the time of the first action
-        if (startTime == 0f)
+        if (recordedActions.Count == 0)
         {
             startTime = currentTime;
         }
@@ -160,7 +160,6 @@ public class RecordPlaybackManager : MonoBehaviour
             time = currentTime - startTime // Time since the first action
         });
 
-        lastActionTime = currentTime; // Update the last action time
     }
 
     private void ExecuteAction(string actionType)
