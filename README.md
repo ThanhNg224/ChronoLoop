@@ -1,32 +1,28 @@
 # ChronoLoop
 
-A 2D puzzle platformer by Nguyễn Phúc Thành and Vũ Minh Trung. Record a sequence
-of movement and jumps, then replay it to solve the level.
+**Record a move. Replay it to solve a puzzle.** ChronoLoop is a Unity 2D platformer by Nguyễn Phúc Thành and Vũ Minh Trung. Instead of controlling the character directly during playback, you record a sequence of movement and jumps and let the character follow it.
+
+## How it works
+
+- The [record/playback manager](Assets/Scripts/RecordPlaybackManager.cs) records timed movement and jump actions and plays them back in order.
+- The [player controller](Assets/Scripts/PlayerController.cs) handles movement, jumping and respawning. The [button manager](Assets/Scripts/ButtonManager.cs) enables the relevant controls as you switch between recording, stopping and playback.
+- The [build scene list](ProjectSettings/EditorBuildSettings.asset) starts at the main menu and includes a tutorial, three levels, and win/lose screens.
 
 ## Open and play
 
-1. Install the Editor version pinned in
-   [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt): Unity **2022.3.45f1**.
-2. Add this repository's root folder as a project in Unity Hub and let the
-   locked packages and assets import. Open `Assets/Scenes/MainMenu.unity`.
-3. Enter Play Mode and start the tutorial. Use the on-screen Record, Stop and
-   Playback buttons. Record left/right movement and an Up Arrow jump, stop,
-   then play the sequence back. Check that the sequence finishes and recording
-   becomes available again. Try retrying a level and returning to the menu.
-4. To build a player, install its build-support module in Unity Hub, then use
-   **File → Build Settings**. The project opens at MainMenu and includes the
-   Tutorial, three levels, Lose and WIn scenes.
+1. Install Unity **2022.3.45f1**, matching [the editor pin](ProjectSettings/ProjectVersion.txt).
+2. Add the repository root in Unity Hub. Let the locked packages and assets import, then open [MainMenu.unity](Assets/Scenes/MainMenu.unity).
+3. Enter Play Mode and start the tutorial. Select **Record**, record left/right movement and an Up Arrow jump, then select **Stop** and **Playback**.
+4. Check that the sequence finishes and recording becomes available again. Try retrying a level and returning to the menu.
 
-## Verify the checkout
+To make a player build, install the build-support module for your target in Unity Hub, then use **File → Build Settings**.
+
+## Verification
 
 ```sh
 python3 tools/check_unity_project.py
 ```
 
-The check validates the editor pin, build scene paths/GUIDs, startup scene
-ordering and direct package lock entries. It runs in GitHub Actions without
-Unity. Play Mode, Editor import and platform builds require the Editor and are
-not verified by this workflow.
+This [CI check](.github/workflows/project-check.yml) verifies the Editor pin, scene paths and GUIDs, startup scene order, and direct package lock entries without Unity. It does not run Play Mode, import the assets in the Editor, or build a platform player.
 
-Artwork and third-party packages are kept with their original notices. This
-repository does not assert a new license over the imported assets.
+Artwork and third-party packages retain their original notices. This repository does not assert a new license over imported assets.
