@@ -21,8 +21,10 @@ To make a player build, install the build-support module for your target in Unit
 
 ```sh
 python3 tools/check_unity_project.py
+# Requires the .NET 8 SDK:
+dotnet run --project tools/replay-tests/ReplayTests.csproj
 ```
 
-This [CI check](.github/workflows/project-check.yml) verifies the Editor pin, scene paths and GUIDs, startup scene order, and direct package lock entries without Unity. It does not run Play Mode, import the assets in the Editor, or build a platform player.
+This [CI check](.github/workflows/project-check.yml) verifies the Editor pin, scene paths and GUIDs, startup scene order, and direct package lock entries without Unity. The replay test also checks recording start, cooldown reset and playback guards using test-only Unity substitutes. These checks do not run Play Mode, import assets in the Editor, or build a platform player.
 
 Artwork and third-party packages retain their original notices. This repository does not assert a new license over imported assets.
